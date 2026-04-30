@@ -1,0 +1,1 @@
+We wrote in camelCase and commented a lot.
