@@ -39,7 +39,31 @@ Handles our Gemini API call. Our function receives imageURLs, audioURLs, and pas
 ### storageService.js
 Handles upload to the Firestore storage bucket we use for uploaded images and audio. It creates a unique file name and routes audio and video into two different folders. Within these folders the userid has folders for each user's content of that type. These files are made public so that Gemini can have access to them later.
 
+## frontend/src/
+### App.jsx and App.css
+Performs very simple routing to properly serve the login page, the main dashboard, and the community feed page.
 
+### firebase.js
+Initializes Firebase authentication for login using Firebase config. This adds the scope to access the Google Photos picker API.
 
+## frontend/src/pages
+### login.jsx and login.css
+Renders login page and uses Firebase authentication to facilitate login to the site. The credentials from this are sent back to App.jsx to use in the future.
+
+### dashboard.jsx and dashboard.css
+Renders main page for uploading data (name, images, audio) for diagnosis and renders the diagnosis. Can also select past plants in order to render their timeline and add additional data for another diagnosis for that plant. Is the file that calls a POST request to send data to Gemini.
+
+### communityFeed.jsx and communityFeed.css
+Renders the community field which consists of recent diagnosis entries across all the users of the site. You can click on an entry in order to render the full history of that plant.
+
+## frontend/src/components
+### imageSelector.jsx and imageSelector.css
+Creates all the logic of the image selection on the dashboard and renders the selector. It handles local upload but asks googlePhotosPicker.jsx to handle the Google Photos upload. 
+
+### audioRecorder.jsx and audioRecorder.css
+Creates all the logic of the audio recording (creating a local URL for the recording) on the dashboard and renders the recording. 
+
+### googlePhotosPicker.jsx
+Calls the Google Photos picker API to create a popup that allows the user to select photos from their Google Photos account. This uses a token given during authentication that gives us permissions to use this API.
 
 
