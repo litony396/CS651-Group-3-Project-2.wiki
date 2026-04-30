@@ -21,3 +21,102 @@ users (Collection)
                               |--- treatmentSteps: Array of Strings (a step-by-step guide on how to treat the plant's condition)
                               |--- actionPlan: Array of Strings (a list of tips to prevent the condition from happening in the future)
 ```
+
+## Part 2
+### Database Writes
+<img width="100%" alt="Database" src="https://github.com/user-attachments/assets/a59e58d6-3312-479d-b455-936932dd078a" />
+
+Pressing analyze plant health does all the adding and updating. 
+
+#### Plant Write
+```
+        const plantDocumentData = {
+            id: plantID,
+            lastActivity: admin.firestore.FieldValue.serverTimestamp()
+        }
+
+        // only attach name if it exists, don't want to have a name field if we don't have to
+        if (plantName) {
+            plantDocumentData.name = plantName;
+        }
+
+        await db.collection('Users')
+            .doc(userID)
+            .collection('Plants')
+            .doc(plantID)
+            .set(plantDocumentData , { merge: true })
+```
+This write runs on every diagnosis and is there to make sure that the record at Users[userID].Plants[plantID] exists. Firestore does not explicitly create a record unless you ask it to but we do some queries that require this record to exist. It will also update the lastActivity to a new timestamp. Also, if a name is input, then that means that this plant doesn't have a name yet and we will update the record to have that name. 
+
+### New Diagnosis Write
+```
+        const newRecord = {
+            diagnosisNumber: Number(nextDiagnosisNumber), 
+            generatedDiagnosis: diagnosisText,
+            audioURL: audioURL,
+            imageURLs: imageURLs,
+            timestamp: admin.firestore.FieldValue.serverTimestamp()
+        };
+
+        await db.collection('Users')
+            .doc(userID)
+            .collection('Plants')
+            .doc(plantID)
+            .collection('Diagnoses')
+            .doc(String(nextDiagnosisNumber))
+            .set(newRecord);
+
+```
+This write stores the new record we got from making a diagnosis. It is made to have all the things that are talked about in part 1. 
+
+No data is ever deleted from our database.
+
+### Database Queries
+
+#### Diagnosis Number Query
+```
+        const diagnoses = db.collection('Users')
+            .doc(userID)
+            .collection('Plants')
+            .doc(plantID)
+            .collection('Diagnoses');
+
+        const numberQueryResults = await diagnoses
+            .orderBy('diagnosisNumber', 'desc')
+            .limit(1)
+            .get();
+
+```
+This query is used to find the highest diagnosis number for the given user's requested plant. It is used when making a diagnosis to know what to assign to the next record.
+
+#### Plant List Query
+```
+        const plantsQueryResults = await db.collection('Users')
+            .doc(userID)
+            .collection('Plants')
+            .get();
+```
+This query is used to get all of the plants listed under a user. This is used for the dropdown menu to select a plantID to show the timeline of or add to.
+
+#### Community Feed Query
+```
+        const latestDiagnosesQueryResult = await db.collectionGroup('Diagnoses')
+            .orderBy('timestamp', 'desc')
+            .limit(18)
+            .get();
+```
+This query gets the records displayed on the community feed.
+
+#### Plant History Query
+````
+        const diagnoses = db.collection('Users')
+            .doc(userID)
+            .collection('Plants')
+            .doc(plantID)
+            .collection('Diagnoses');
+
+        const orderQueryResults = await diagnoses
+            .orderBy('diagnosisNumber', 'desc')
+            .get();
+````
+This query gets all the diagnoses of this plant in reverse chronological order.
