@@ -105,7 +105,7 @@ This query is used to get all of the plants listed under a user. This is used fo
             .limit(18)
             .get();
 ```
-This query gets the records displayed on the community feed.
+This query gets the records displayed on the community feed. This required setting up a custom index on the Firestore database. This index is on ALL diagnoses records in the database ordered by timestamp in descending order. If this isn't set up in the console then it will be rejected.
 
 #### Plant History Query
 ````
