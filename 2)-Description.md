@@ -1,7 +1,7 @@
 ## Commit History
 There are 80+ commits so can't fit all the commits in one screenshot, but you can check the commits here: https://github.com/litony396/CS651-Group-3-Project-2/commits/main/. This screenshot has the latest ~20 commits. 
 
-<img width="938" height="1079" alt="commits" src="https://github.com/user-attachments/assets/d991ef3a-a401-4c69-9bf0-805c322c0223" />
+<img width="100%" alt="commits" src="https://github.com/user-attachments/assets/d991ef3a-a401-4c69-9bf0-805c322c0223" />
 
 ## Issue Board Over Time
 <img width="100%" alt="Issues #1" src="https://github.com/user-attachments/assets/a4cba3af-e622-446d-975d-c9c1b958589e" />
