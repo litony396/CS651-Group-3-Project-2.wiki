@@ -11,9 +11,14 @@
 <img width="100%" alt="Google Photos 1" src="https://github.com/user-attachments/assets/68d4926e-2292-40a3-9c5e-08f510e0ed07" />
 <img width="100%" alt="Google Photos 2" src="https://github.com/user-attachments/assets/f76fa90f-6227-486f-81de-71a3f5cc0010" />
 
+<img width="100%" alt="Google Photos 3" src="https://github.com/user-attachments/assets/630f96f4-d5c5-4f31-bf13-a887d78a4b80" />
+
 ## Gathering Audio
 <img width="100%" alt="Audio 1" src="https://github.com/user-attachments/assets/dc32c01a-55fe-45d3-b18a-e1dec68e5a78" />
 <img width="100%" alt="Audio 2" src="https://github.com/user-attachments/assets/f2197df5-08a8-4306-9e8a-29d4746ee5b7" />
+
+<img width="100%" alt="Audio 3" src="https://github.com/user-attachments/assets/ebff1eca-6902-40ae-bb34-2906d9600670" />
+
 
 ## Data in Google Firestore
 <img width="100%" alt="Data 1" src="https://github.com/user-attachments/assets/c2b5da0d-a97a-46fd-babb-ca78e6d2338a" />
